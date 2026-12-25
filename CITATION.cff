@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Dominating queens on a toroidal chessboard of prime side"
+type: software
+authors:
+  - family-names: Strach
+    given-names: Valentin
+    affiliation: Progresser en maths
+date-released: 2026-12-25
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/ValentinStrach/toroidal-queens"
+url: "https://progresser-en-maths.com/dames-echiquier-torique/"
+abstract: >-
+  Lean 4 proof that at least (p + 1)/2 queens are needed to dominate the p by p toroidal chessboard when p is
+  prime and p = 1 mod 4, with the exact values 15 and 21 for sides 29 and 41, and programs for some primes
+  p = 3 mod 4. Produced with Claude (Anthropic) under the author's direction. Not peer reviewed.

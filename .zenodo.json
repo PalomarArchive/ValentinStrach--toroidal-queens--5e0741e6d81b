@@ -1,0 +1,41 @@
+{
+  "title": "Dominating queens on a toroidal chessboard of prime side",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-25",
+  "language": "eng",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Strach, Valentin",
+      "affiliation": "Progresser en maths"
+    }
+  ],
+  "description": "<p>Glue opposite edges of an n by n chessboard, and let &gamma;(n) be the least number of queens such that every square is occupied or attacked (OEIS A279402). Proved in Lean 4 with Mathlib, using only the standard axioms: if p is prime and p &equiv; 1 (mod 4), then &gamma;(p) &ge; (p + 1)/2; moreover &gamma;(29) = 15 and &gamma;(41) = 21. A short proof by hand is included. Computed, not formalised, by the method of drdedge: (p &minus; 1)/2 queens are not enough for p = 31, 43 and 47, and &gamma;(31) = 16.</p><p>That &gamma;(23) = 12 is not our result: it was proved in Lean by drdedge (Left to Solve, December 2026), and this work started from reading that proof. We found our bound and values nowhere else, which does not prove that they are new.</p><p>Contributions: Valentin Strach directed the work and decided what to publish. Claude Opus 5.6 (Anthropic) found the argument and wrote the proofs, the Lean code, the programs and the texts. Not peer reviewed; no human review and no separate AI review of the Lean statements.</p>",
+  "keywords": [
+    "queens graph",
+    "domination number",
+    "toroidal chessboard",
+    "OEIS A279402",
+    "combinatorial Nullstellensatz",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://oeis.org/A279402",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/364462",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://progresser-en-maths.com/dames-echiquier-torique/",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+version: "v0.4"
+project:
+  name: "Dominating queens on a toroidal chessboard of prime side"
+  description: >-
+    Glue opposite edges of an n by n chessboard and let gamma(n) be the least number of queens such that every
+    square is occupied or attacked (OEIS A279402). If p is prime and p = 1 mod 4, at least (p + 1)/2 queens
+    are needed. The minima for n = 29 and n = 41 are exactly 15 and 21.
+  authors: ["Valentin Strach"]
+  responsible_maintainers: ["Valentin Strach"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "11T06"]
+
+sources:
+  - title: "Dominating queens on a toroidal chessboard of prime side"
+    type: original-proof
+    relationship: other
+    location: "note/note.md in this repository"
+    note: >-
+      Theorem 1 and Corollary 2 of the note are formalised here. We found them nowhere else, which does not
+      prove that they are new; priority is not claimed. The work started from reading the proof by drdedge that
+      gamma(23) = 12.
+  - title: "OEIS A279402"
+    id: "https://oeis.org/A279402"
+    type: web discussion
+    relationship: background
+    note: "Definition of the sequence and known values up to n = 22."
+    author_endorsement: not-contacted
+  - title: "Queens graphs for chessboards on the torus"
+    id: "https://ajc.maths.uq.edu.au/pdf/24/ocr-ajc-v24-p231.pdf"
+    authors: ["A. P. Burger", "E. J. Cockayne", "C. M. Mynhardt"]
+    type: article
+    relationship: background
+    note: "Introduces the domination number on the torus and proves the general lower bound n/3."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/364462"
+    relationship: independent
+    note: >-
+      drdedge: Lean proof that gamma(23) = 12. That result is not ours and is not used here. Our definitions
+      follow the same formulation of the problem; the proofs are separate.
+
+status:
+  scope: >-
+    The lower bound for primes p = 1 mod 4 and the exact values for 29 and 41. Not formalised: the computations
+    of section 4 of the note for primes p = 3 mod 4, including gamma(31) = 16.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The agent found the argument, wrote the informal proofs, the programs, the Lean statements and
+        proofs, and the documentation.
+      prompting_notes: >-
+        The maintainer directed the work and decided what to publish.
+  notes: >-
+    The placements for 29 and 41 were found by a search program and are checked in Lean by kernel evaluation.
+
+fidelity:
+  divergences: >-
+    A queen dominates its own square. gamma is defined as the infimum of a set of natural numbers, which is not
+    empty since the full board dominates. The Lean proof ends with the combinatorial Nullstellensatz, the note
+    with a sum over the plane.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No human review, and no review of the formal statements by a separate AI system. Only the model that wrote
+    the proofs has reread them.
+
+alignment:
+  namespace: ToroidalQueens
+  statements:
+    - source: "Note, Theorem 1"
+      lean: ToroidalQueens.lower_bound
+      module: Solution
+      status: proved
+    - source: "Note, Corollary 2, n = 29"
+      lean: ToroidalQueens.gamma_29
+      module: Solution
+      status: proved
+    - source: "Note, Corollary 2, n = 41"
+      lean: ToroidalQueens.gamma_41
+      module: Solution
+      status: proved
